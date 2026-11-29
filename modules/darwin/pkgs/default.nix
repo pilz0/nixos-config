@@ -91,13 +91,11 @@ in
         direnv
         #istat-menus
         github-copilot-cli
-        mpv-unwrapped
         daisydisk
         spotify
         antigravity-cli
         claude-code
         discord
-        jellyfin-desktop
         wireguard-ui
         codex
       ]);
@@ -108,9 +106,11 @@ in
         "intiface-central"
         "openvpn-connect"
         "eddie"
-        "horos"
+        #"horos"
         "krishkrosh/apps/trackweight"
         "android-studio"
+       # "mpv"
+        "jellyfin-media-player"
       ];
     };
     nix-homebrew = {
