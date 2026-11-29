@@ -109,7 +109,7 @@ in
         #"horos"
         "krishkrosh/apps/trackweight"
         "android-studio"
-       # "mpv"
+        # "mpv"
         "jellyfin-media-player"
       ];
     };

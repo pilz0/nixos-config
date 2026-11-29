@@ -61,18 +61,22 @@
           scrape_interval = "30s";
           static_configs = [
             {
-              targets = lib.concatMap (num:
-                map (p:
-                  "tor${toString num}.ams1.as214958.net:${toString p}"
-                ) (with config.services.prometheus.exporters; [
-                  node.port
-                  systemd.port
-                  9052
-                ])
-              ) (lib.range 1 8) ++ (with config.services.prometheus.exporters; [
-                "tor1.catgirl.dog:${toString node.port}"
-                "tor2.catgirl.dog:${toString node.port}"
-              ]);
+              targets =
+                lib.concatMap (
+                  num:
+                  map (p: "tor${toString num}.ams1.as214958.net:${toString p}") (
+                    with config.services.prometheus.exporters;
+                    [
+                      node.port
+                      systemd.port
+                      9052
+                    ]
+                  )
+                ) (lib.range 1 8)
+                ++ (with config.services.prometheus.exporters; [
+                  "tor1.catgirl.dog:${toString node.port}"
+                  "tor2.catgirl.dog:${toString node.port}"
+                ]);
             }
           ];
         }
