@@ -17,12 +17,23 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7.0.1
-        with:
-          persist-credentials: false
-      - name: Configure git for private GitHub repos
+      - name: Configure SSH for private flake inputs
         env:
-          PRIVATE_REPOS_TOKEN: ${{ secrets.PRIVATE_REPOS_TOKEN }}
-        run: git config --global url."https://x-access-token:${PRIVATE_REPOS_TOKEN}@github.com/".insteadOf "ssh://git@github.com/"
+          SSH_KEY: ${{ secrets.FLAKE_UPDATE_SSH_KEY }}
+        run: |
+          mkdir -p ~/.ssh
+          chmod 700 ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/vpn_deploy_key
+          chmod 600 ~/.ssh/vpn_deploy_key
+          ssh-keyscan github.com >> ~/.ssh/known_hosts
+          cat <<'EOF' >> ~/.ssh/config
+          Host github.com
+            HostName github.com
+            User git
+            IdentityFile ~/.ssh/vpn_deploy_key
+            IdentitiesOnly yes
+          EOF
+          chmod 600 ~/.ssh/config
       - name: Install Nix
         uses: DeterminateSystems/determinate-nix-action@main
       - name: Update flake.lock
