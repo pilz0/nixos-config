@@ -1,0 +1,28 @@
+name: Update flake.lock
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 0 * * *"
+concurrency:
+  group: update-flake-lock
+  cancel-in-progress: false
+jobs:
+  update-flake-lock:
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+      contents: write
+      pull-requests: write
+      issues: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7.0.1
+      - name: Rewrite git+ssh GitHub URLs to HTTPS
+        run: git config --global url."https://github.com/".insteadOf "ssh://git@github.com/"
+      - name: Install Nix
+        uses: DeterminateSystems/determinate-nix-action@main
+      - name: Update flake.lock
+        uses: DeterminateSystems/update-flake-lock@v29
+        with:
+          nix-options: --accept-flake-config
+          pr-title: "flake.lock: Update"
