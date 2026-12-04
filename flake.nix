@@ -61,6 +61,7 @@
             "grafana"
             "web1"
             "jira"
+            "e3e-vm"
           ]
           {
             jetson-warcrime-flash =
