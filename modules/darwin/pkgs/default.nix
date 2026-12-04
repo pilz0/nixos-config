@@ -106,6 +106,7 @@ in
         "intiface-central"
         "openvpn-connect"
         "eddie"
+        "microsoft-teams"
         #"horos"
         "krishkrosh/apps/trackweight"
         "android-studio"

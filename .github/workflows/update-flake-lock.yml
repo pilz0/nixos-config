@@ -12,11 +12,11 @@ jobs:
     permissions:
       id-token: write
       contents: write
-      pull-requests: write
-      issues: write
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 20
       - name: Configure SSH for private flake inputs
         env:
           SSH_KEY: ${{ secrets.FLAKE_UPDATE_SSH_KEY }}
@@ -36,8 +36,12 @@ jobs:
           chmod 600 ~/.ssh/config
       - name: Install Nix
         uses: DeterminateSystems/determinate-nix-action@main
-      - name: Update flake.lock
-        uses: DeterminateSystems/update-flake-lock@v29
-        with:
-          nix-options: --accept-flake-config
-          pr-title: "flake.lock: Update"
+      - name: Update flake.lock and push to main
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          nix flake update --accept-flake-config --commit-lock-file --option commit-lockfile-summary "flake.lock: Update"
+          if [ "$(git rev-parse HEAD)" != "$(git rev-parse origin/main)" ]; then
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
