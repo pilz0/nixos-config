@@ -102,6 +102,12 @@ in
     homebrew = {
       enable = true;
       taps = builtins.attrNames config.nix-homebrew.taps;
+      masApps = {
+        "ICE Buddy" = 1595947689;
+        "BrightIntosh" = 6452471855;
+        "Windows App" = 1295203466;
+        "Wireguard" = 1451685025;
+      };
       casks = [
         "intiface-central"
         "openvpn-connect"

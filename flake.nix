@@ -162,6 +162,10 @@
       url = "github:pilz0/anodyne-chrp/add-nix-flake";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    groundlog = {
+      url = "github:pilz0/groundlog-server";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     firefox = {
       url = "git+https://woof.rip/pilz0/firefox.git?ref=fix-darwin-build";
       inputs.nixpkgs.follows = "nixpkgs";

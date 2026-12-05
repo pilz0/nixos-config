@@ -117,4 +117,5 @@ in
   "hydra-mcp-password.age".publicKeys = marielap;
   "freellmapi-api-key.age".publicKeys = marielap;
   "anodyne-replicator-ssh.age".publicKeys = marielap ++ anodyne;
+  "groundlog-env.age".publicKeys = marielap ++ emily ++ web1_host;
 }

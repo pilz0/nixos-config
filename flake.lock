@@ -1284,6 +1284,26 @@
         "type": "github"
       }
     },
+    "groundlog": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796392474,
+        "narHash": "sha256-E0OAnN1itks3kFYQ+bU+2dSnk1IKQ3hIKEK2iP5ZHIU=",
+        "owner": "pilz0",
+        "repo": "groundlog-server",
+        "rev": "8f647f1afb0c2400f4a239078332ace81a2a27c0",
+        "type": "github"
+      },
+      "original": {
+        "owner": "pilz0",
+        "repo": "groundlog-server",
+        "type": "github"
+      }
+    },
     "home-manager": {
       "inputs": {
         "nixpkgs": [
@@ -2189,6 +2209,7 @@
         "firefox": "firefox_2",
         "flake-utils": "flake-utils_10",
         "goonfin": "goonfin",
+        "groundlog": "groundlog",
         "home-manager": "home-manager",
         "homebrew-apps": "homebrew-apps",
         "homebrew-cask": "homebrew-cask",

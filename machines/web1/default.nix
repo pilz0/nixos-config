@@ -1,6 +1,7 @@
 {
   inputs,
   config,
+  pkgs,
   ...
 }:
 {
@@ -8,7 +9,25 @@
     ../../profiles/vm
     ../../profiles/mira
     ./proxys.nix
+    inputs.groundlog.nixosModules.groundlog
   ];
+
+  services.postgresql.package = pkgs.postgresql_17;
+
+  services.groundlog = {
+    enable = true;
+    publicUrl = "https://groundlog.as214958.net";
+    environmentFile = config.age.secrets.groundlog-env.path;
+  };
+  age.secrets.groundlog-env.file = ../../secrets/groundlog-env.age;
+  services.nginx.virtualHosts."groundlog.as214958.net" = {
+    enableACME = true;
+    forceSSL = true;
+    locations."/" = {
+      proxyPass = "http://127.0.0.1:8090";
+      extraConfig = "client_max_body_size 6m;";
+    };
+  };
 
   pilz = {
     services = {

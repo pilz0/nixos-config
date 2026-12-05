@@ -44,4 +44,4 @@ jobs:
           if [ "$(git rev-parse HEAD)" != "$(git rev-parse origin/main)" ]; then
             git pull --rebase origin main
             git push origin HEAD:main
-          fi
+            fi
