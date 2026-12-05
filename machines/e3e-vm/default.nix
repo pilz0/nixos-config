@@ -1,10 +1,22 @@
 {
   config,
+  pkgs,
   ...
 }:
 {
   imports = [
     ../../profiles/vm
+  ];
+
+  environment.systemPackages = with pkgs; [
+    python3
+    nodejs
+    chromium
+    xvfb-run
+    xorg-server
+    xauth
+    x11vnc
+    hydroxide
   ];
 
   pilz = {
