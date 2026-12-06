@@ -12,7 +12,6 @@
   users.users = {
     root = {
       openssh.authorizedKeys.keys = lib.mkAfter [
-        "sk-ecdsa-sha2-nistp256@openssh.com AAAAInNrLWVjZHNhLXNoYTItbmlzdHAyNTZAb3BlbnNzaC5jb20AAAAIbmlzdHAyNTYAAABBBBVU8tZzImqrN/emvMzRyrz/hCQnZ9FHd/wt4+pUDQ74odQDjC9frGIZRZQ0HtSEVIv7ZJ/5tssPNZWxELZfKIgAAAAEc3NoOg== leafloofball.dev"
         "sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAIMBivQni5ffruN80zAVliVJ8X7CVIq8br+97Z6V9FNEGAAAADHNzaDpwZXJzb25hbA== ssh:personal"
       ];
     };
