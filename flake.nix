@@ -24,7 +24,7 @@
         inherit (self) checks;
         inherit (self) packages;
         nixosConfigurations = sf.mapHydraHosts self.nixosConfigurations;
-        darwinConfigurations = sf.mapDarwinCfg self.darwinConfigurations;
+        darwinConfigurations = sf.mapHydraHosts self.darwinConfigurations;
         tests = nixpkgs.legacyPackages.x86_64-linux.releaseTools.aggregate {
           name = "tests";
           constituents = builtins.attrValues (builtins.removeAttrs self.checks.x86_64-linux [ "formatting" ]);
