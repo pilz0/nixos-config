@@ -232,12 +232,10 @@ in
       };
     };
 
-    systemd.tmpfiles.rules = [
-      "d ${cfg.dataDir} 0755 root root -"
-      "d ${cfg.dataDir}/mongo 0750 root root -"
-      "d ${cfg.dataDir}/redis 0750 root root -"
-      "d ${cfg.dataDir}/sharelatex 0750 root root -"
-    ];
+    # only the parent: tmpfiles re-applies owner/mode on every activation, which would yank the
+    # bind-mounted subdirs away from the container users (redis/mongo uid 999, overleaf www-data).
+    # docker creates them and the images' entrypoints chown them.
+    systemd.tmpfiles.rules = [ "d ${cfg.dataDir} 0755 root root -" ];
 
     services.nginx.virtualHosts.${cfg.domain} = {
       enableACME = true;
