@@ -21,7 +21,7 @@
           peerLinkLocal = "fe80::acab";
           ownLinkLocal = "fe80::1312";
           asNumber = "4242421403";
-          publicWireguardEndpoint = "kashenblade.antibuild.ing:1";
+          publicWireguardEndpoint = "pogopeering.dn42.antibuild.ing:1";
           publicWireguardKey = "4UTrN0YlflDPRhH9ak5nwrZrL0IrJiZUkEUiSuboRUc=";
         };
 
