@@ -68,7 +68,7 @@
     remoteUser = "zh3485s3";
     backupPostgresql = true;
     timerConfig = {
-      OnCalender = "0,6,12,18:00:00";
+      OnCalendar = "0,6,12,18:00:00";
       Persistent = true;
     };
   };
