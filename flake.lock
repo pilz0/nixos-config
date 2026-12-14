@@ -556,11 +556,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796912355,
-        "narHash": "sha256-wqU68YYaaIq4x24qBe3IrlnOwxrB5DPYrHY2gbDIcWs=",
+        "lastModified": 1797255597,
+        "narHash": "sha256-JmALrym7jFLg1smW4prFfy1QQRjbe61HKHvqlVOuNlk=",
         "owner": "nix-community",
         "repo": "disko",
-        "rev": "e1bafa5eb173b5449fd61e5cb39ec175418fb15e",
+        "rev": "6a4d8dfe4ae5803b9a16c7312cd37376afe2cdcb",
         "type": "github"
       },
       "original": {
@@ -660,11 +660,11 @@
         "vpn-confinement": "vpn-confinement"
       },
       "locked": {
-        "lastModified": 1796721997,
-        "narHash": "sha256-n334ENCIJIcAXcnsDatFM+fG4tbM3NOiidC9OQbvJgw=",
+        "lastModified": 1796724373,
+        "narHash": "sha256-Uk8gnT1OtdMAp+zlNE/35t74GgI7fNGSZGTLFRs0fCc=",
         "ref": "refs/heads/main",
-        "rev": "7f57bf9f2e8667145c060f39ab4af1a3520aa818",
-        "revCount": 662,
+        "rev": "a050490820730bb0109f918e3de0c57656b990b4",
+        "revCount": 663,
         "type": "git",
         "url": "https://woof.rip/emily/nixfiles.git"
       },
@@ -1343,11 +1343,11 @@
     "homebrew-cask": {
       "flake": false,
       "locked": {
-        "lastModified": 1797166493,
-        "narHash": "sha256-rtZvtNS/yZ0Juf/sf+t7Tkb3NTOYU2WIrs/0g/ohFPo=",
+        "lastModified": 1797254167,
+        "narHash": "sha256-y8qm39sadu1VG6H5ZRfv2NMLQAq78VKcn8Cg+dpcC/A=",
         "owner": "homebrew",
         "repo": "homebrew-cask",
-        "rev": "db4bffcdbcf0b5f889f86bb5705fc2d30e0a4e0e",
+        "rev": "f3333de7da2914561828e23bc72b0a6c133db907",
         "type": "github"
       },
       "original": {
@@ -1359,11 +1359,11 @@
     "homebrew-core": {
       "flake": false,
       "locked": {
-        "lastModified": 1797165494,
-        "narHash": "sha256-hljaNDb1hZfKtMvmbFJGNjqOvaxEsVjm8XoijW9chAk=",
+        "lastModified": 1797254713,
+        "narHash": "sha256-jJA49+OEgbw8w9onXUub3uarEWCCQBi6VqkAmD0NklI=",
         "owner": "homebrew",
         "repo": "homebrew-core",
-        "rev": "4f8a87bf121c83733d8bf6ac716c652ab700b3b2",
+        "rev": "9c934e828200da5cd29dfe9705da98906bf20e2e",
         "type": "github"
       },
       "original": {
@@ -1527,11 +1527,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797128794,
-        "narHash": "sha256-amLPYDVKrfowdE02xQ+YUFSn2QRn4NUXAwZWQIaOyL4=",
+        "lastModified": 1797252359,
+        "narHash": "sha256-22TZjBtGy9roGhrz1kd/8Q8opk70P/y2jgX/uFmaJ30=",
         "owner": "lnl7",
         "repo": "nix-darwin",
-        "rev": "0f13334274c6c670d300fbe7d1fef7d806e43465",
+        "rev": "d49c4bc6b6e59b49a0096e8b3c53346c9d9af18a",
         "type": "github"
       },
       "original": {
@@ -2914,11 +2914,11 @@
     "wp4nix": {
       "flake": false,
       "locked": {
-        "lastModified": 1797105647,
-        "narHash": "sha256-8SVncpYchoTbNcD3+nCz5t4vubolau1rJdPCsDkZYds=",
+        "lastModified": 1797192256,
+        "narHash": "sha256-elIHYa8e8vtdpAo/sDlE0452yAiS8F2z4ReAg9zJW9M=",
         "ref": "refs/heads/master",
-        "rev": "d33d08e075a857ec994ff661ebf3daec588e4301",
-        "revCount": 1948,
+        "rev": "e8b8d359e279d66c75741a7fcedab36552e5f5a4",
+        "revCount": 1949,
         "type": "git",
         "url": "https://git.helsinki.tools/helsinki-systems/wp4nix.git"
       },
