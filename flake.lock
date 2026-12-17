@@ -1343,11 +1343,11 @@
     "homebrew-cask": {
       "flake": false,
       "locked": {
-        "lastModified": 1797419415,
-        "narHash": "sha256-hKIfy7r1lqq4Utx4HNrxk88RA79bOb4nKiRG1/mfy60=",
+        "lastModified": 1797482685,
+        "narHash": "sha256-p/XdGHaiA/PFPM7ZlaB2WQBJgqpJ9GwsZdna9m1YHuM=",
         "owner": "homebrew",
         "repo": "homebrew-cask",
-        "rev": "d32f31aaa2ae6482fcaedc4c56f822b08356fab0",
+        "rev": "e4ab13163939eedc25d317b9495e9afec060bb40",
         "type": "github"
       },
       "original": {
@@ -1359,11 +1359,11 @@
     "homebrew-core": {
       "flake": false,
       "locked": {
-        "lastModified": 1797420144,
-        "narHash": "sha256-cNoNMcroB7oVvRF8R6BXdTNIysPCZcNPS/urjEN6jzA=",
+        "lastModified": 1797483178,
+        "narHash": "sha256-6/2sgJcLDMWZ/laK0jqjUzunMNOCU/Tf0AEe+ntiBXE=",
         "owner": "homebrew",
         "repo": "homebrew-core",
-        "rev": "6cb22db1d0f5ddc958152b00fc8a7128450ddef0",
+        "rev": "dca8b3d5cc8d09f91458c747d9b0f018eefe0b99",
         "type": "github"
       },
       "original": {
@@ -1424,11 +1424,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797379810,
-        "narHash": "sha256-sJt4/ERxZ1c/kPSlnsNR6G+GUE/dMXF7fPtIhjrV8dg=",
+        "lastModified": 1797465452,
+        "narHash": "sha256-2dVllPJDg6+MNHHaQnl3RPwU7wKfkN57u9B0GBR0oIE=",
         "owner": "anduril",
         "repo": "jetpack-nixos",
-        "rev": "7b73d5fa3bc27d9de571a16404c6b1f4ea09cf1d",
+        "rev": "fec98cdf40935d252700e105b43b5d2514ccb0e0",
         "type": "github"
       },
       "original": {
@@ -1527,11 +1527,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797294600,
-        "narHash": "sha256-7KdsVYT/7OLM3q+UHeRBkc1SDps+5JZVy4s41kUjAI4=",
+        "lastModified": 1797468427,
+        "narHash": "sha256-HVb6hf9ZKZqFM4t+FsRSGw7o5kDUiDBu3b0m8f62pRc=",
         "owner": "lnl7",
         "repo": "nix-darwin",
-        "rev": "ae70586711ad0be3f5a17b542809c9bc190f207a",
+        "rev": "6243c96409db44b509eb82bd0fefb04944c30bea",
         "type": "github"
       },
       "original": {
@@ -1883,11 +1883,11 @@
     },
     "nixpkgs-unstable": {
       "locked": {
-        "lastModified": 1797256537,
-        "narHash": "sha256-QIzgOLs/p0uKpRZtU7d/7knPZcySQOLh6c7C5qun2bg=",
+        "lastModified": 1797314405,
+        "narHash": "sha256-2VVwU8LVi3pCaTKz7EF8w75z/H5ATOS0bn8xeiRgv70=",
         "owner": "nixos",
         "repo": "nixpkgs",
-        "rev": "898d20eb25585b8c1943adfe41b3da52a14f4575",
+        "rev": "082643466abda56ec087bdb1279e1e1777d9c5ca",
         "type": "github"
       },
       "original": {
@@ -2914,11 +2914,11 @@
     "wp4nix": {
       "flake": false,
       "locked": {
-        "lastModified": 1797364622,
-        "narHash": "sha256-twAgbxDuM59ursS218fBTEgRkjup0p+NYb19GfDm6Oc=",
+        "lastModified": 1797451533,
+        "narHash": "sha256-CpzE7aHQarM5qGrn2Brx3p/PE9nKIUVj6S4v4q/pJG0=",
         "ref": "refs/heads/master",
-        "rev": "a8e4b88d45d8f7b372e7d34c0bbc724fac2cc589",
-        "revCount": 1951,
+        "rev": "46d4e9c50eed15073159c230f2bf8c02f5252ebb",
+        "revCount": 1952,
         "type": "git",
         "url": "https://git.helsinki.tools/helsinki-systems/wp4nix.git"
       },
