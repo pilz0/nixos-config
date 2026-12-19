@@ -77,7 +77,7 @@ in
         netsage-sankey-panel
         (yesoreyeram-infinity-datasource.overrideAttrs (old: {
           src = old.src.overrideAttrs {
-            outputHash = "sha256-tTT0a98WkGiob1j1s39tat9gOQbGdVpmu6p2q3iUQsg=";
+            outputHash = "sha256-5jfh2OSlJF5NCuap9f8m467tuaD62ZTqQ/4kv7Pz/8s=";
           };
         }))
       ];
