@@ -167,6 +167,10 @@
       url = "github:pilz0/groundlog-server";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    librelinkup-exporter = {
+      url = "github:pilz0/librelinkup-exporter";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     firefox = {
       url = "git+https://woof.rip/pilz0/firefox.git?ref=fix-darwin-build";
       inputs.nixpkgs.follows = "nixpkgs";

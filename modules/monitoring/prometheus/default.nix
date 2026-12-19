@@ -57,6 +57,18 @@
           ];
         }
         {
+          job_name = "librelinkup";
+          scrape_interval = "60s";
+          static_configs = [
+            {
+              targets = [
+                "grafana.ams1.as214958.net:9977"
+                "45.150.123.15:9977"
+              ];
+            }
+          ];
+        }
+        {
           job_name = "tor";
           scrape_interval = "30s";
           static_configs = [

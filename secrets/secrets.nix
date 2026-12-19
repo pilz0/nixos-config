@@ -98,6 +98,8 @@ in
   "restic.age".publicKeys = Laptop ++ marielap ++ grafana;
   "smtp.age".publicKeys = marielap ++ grafana ++ monitoring-dus;
   "grafana.age".publicKeys = marielap ++ grafana ++ monitoring-dus;
+  "librelinkup-email.age".publicKeys = marielap ++ grafana ++ monitoring-dus;
+  "librelinkup-password.age".publicKeys = marielap ++ grafana ++ monitoring-dus;
   "wg.age".publicKeys = marielap ++ dn42;
   "nixarr-wg.age".publicKeys = marielap ++ jellyfin;
   "cloudflare_cert.age".publicKeys = marielap ++ web1_host ++ grafana ++ emily ++ monitoring-dus;

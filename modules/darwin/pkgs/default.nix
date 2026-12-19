@@ -95,6 +95,7 @@ in
         spotify
         antigravity-cli
         claude-code
+        pi-coding-agent
         discord
         wireguard-ui
         codex

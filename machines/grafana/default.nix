@@ -1,10 +1,13 @@
 {
   pkgs,
+  inputs,
+  config,
   ...
 }:
 {
   imports = [
     ../../profiles/vm
+    inputs.librelinkup-exporter.nixosModules.default
   ];
 
   pilz = {
@@ -28,7 +31,25 @@
     };
   };
 
+  services.prometheus.exporters.librelinkup = {
+    enable = true;
+    emailFile = config.age.secrets.librelinkup-email.path;
+    passwordFile = config.age.secrets.librelinkup-password.path;
+    listenAddress = "0.0.0.0";
+    openFirewall = true;
+  };
+
   age.secrets = {
+    librelinkup-email = {
+      file = ../../secrets/librelinkup-email.age;
+      owner = "root";
+      mode = "0400";
+    };
+    librelinkup-password = {
+      file = ../../secrets/librelinkup-password.age;
+      owner = "root";
+      mode = "0400";
+    };
     smtp = {
       file = ../../secrets/smtp.age;
       owner = "grafana";

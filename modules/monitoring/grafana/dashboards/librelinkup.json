@@ -1,0 +1,775 @@
+{
+  "annotations": {
+    "list": []
+  },
+  "editable": false,
+  "graphTooltip": 1,
+  "panels": [
+    {
+      "id": 1,
+      "title": "Glucose · mg/dL",
+      "type": "stat",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "e68e5107-0b44-4438-870c-019649e85d2b"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 5,
+        "h": 4
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "noValue": "No data",
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "light-blue"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "graphMode": "none",
+        "colorMode": "value",
+        "textMode": "value",
+        "reduceOptions": {
+          "calcs": [
+            "last"
+          ],
+          "fields": "",
+          "values": false
+        }
+      },
+      "targets": [
+        {
+          "expr": "max(librelinkup_glucose_mg_dl{job=\"librelinkup\"} and topk(1, (librelinkup_glucose_timestamp_seconds{job=\"librelinkup\"} > time() - 300) and (librelinkup_glucose_stale{job=\"librelinkup\"} == 0)))",
+          "legendFormat": "Glucose · mg/dL",
+          "refId": "A",
+          "instant": true,
+          "range": false,
+          "interval": "1m"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Glucose · mmol/L",
+      "type": "stat",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "e68e5107-0b44-4438-870c-019649e85d2b"
+      },
+      "gridPos": {
+        "x": 5,
+        "y": 0,
+        "w": 5,
+        "h": 4
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "noValue": "No data",
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "light-blue"
+          },
+          "decimals": 1
+        },
+        "overrides": []
+      },
+      "options": {
+        "graphMode": "none",
+        "colorMode": "value",
+        "textMode": "value",
+        "reduceOptions": {
+          "calcs": [
+            "last"
+          ],
+          "fields": "",
+          "values": false
+        }
+      },
+      "targets": [
+        {
+          "expr": "max(librelinkup_glucose_mmol_l{job=\"librelinkup\"} and topk(1, (librelinkup_glucose_timestamp_seconds{job=\"librelinkup\"} > time() - 300) and (librelinkup_glucose_stale{job=\"librelinkup\"} == 0)))",
+          "legendFormat": "Glucose · mmol/L",
+          "refId": "A",
+          "instant": true,
+          "range": false,
+          "interval": "1m"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Trend",
+      "type": "stat",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "e68e5107-0b44-4438-870c-019649e85d2b"
+      },
+      "gridPos": {
+        "x": 10,
+        "y": 0,
+        "w": 5,
+        "h": 4
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "noValue": "No data",
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "purple"
+          },
+          "mappings": [
+            {
+              "type": "value",
+              "options": {
+                "-2": {
+                  "text": "↓ Fast fall"
+                },
+                "-1": {
+                  "text": "↘ Falling"
+                },
+                "0": {
+                  "text": "→ Steady"
+                },
+                "1": {
+                  "text": "↗ Rising"
+                },
+                "2": {
+                  "text": "↑ Fast rise"
+                }
+              }
+            }
+          ]
+        },
+        "overrides": []
+      },
+      "options": {
+        "graphMode": "none",
+        "colorMode": "value",
+        "textMode": "value",
+        "reduceOptions": {
+          "calcs": [
+            "last"
+          ],
+          "fields": "",
+          "values": false
+        }
+      },
+      "targets": [
+        {
+          "expr": "max(librelinkup_glucose_trend{job=\"librelinkup\"} and topk(1, (librelinkup_glucose_timestamp_seconds{job=\"librelinkup\"} > time() - 300) and (librelinkup_glucose_stale{job=\"librelinkup\"} == 0)))",
+          "legendFormat": "Trend",
+          "refId": "A",
+          "instant": true,
+          "range": false,
+          "interval": "1m"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "title": "Last reading",
+      "type": "stat",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "e68e5107-0b44-4438-870c-019649e85d2b"
+      },
+      "gridPos": {
+        "x": 15,
+        "y": 0,
+        "w": 5,
+        "h": 4
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s",
+          "noValue": "No data",
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "yellow"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "graphMode": "none",
+        "colorMode": "value",
+        "textMode": "value",
+        "reduceOptions": {
+          "calcs": [
+            "last"
+          ],
+          "fields": "",
+          "values": false
+        }
+      },
+      "targets": [
+        {
+          "expr": "time() - max(librelinkup_glucose_timestamp_seconds{job=\"librelinkup\"})",
+          "legendFormat": "Last reading",
+          "refId": "A",
+          "instant": true,
+          "range": false,
+          "interval": "1m"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "title": "Sensor data",
+      "type": "stat",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "e68e5107-0b44-4438-870c-019649e85d2b"
+      },
+      "gridPos": {
+        "x": 20,
+        "y": 0,
+        "w": 4,
+        "h": 4
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "noValue": "No data",
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "green"
+          },
+          "mappings": [
+            {
+              "type": "value",
+              "options": {
+                "0": {
+                  "text": "Stale / missing",
+                  "color": "red"
+                },
+                "1": {
+                  "text": "Fresh",
+                  "color": "green"
+                }
+              }
+            }
+          ]
+        },
+        "overrides": []
+      },
+      "options": {
+        "graphMode": "none",
+        "colorMode": "value",
+        "textMode": "value",
+        "reduceOptions": {
+          "calcs": [
+            "last"
+          ],
+          "fields": "",
+          "values": false
+        }
+      },
+      "targets": [
+        {
+          "expr": "count(topk(1, (librelinkup_glucose_timestamp_seconds{job=\"librelinkup\"} > time() - 300) and (librelinkup_glucose_stale{job=\"librelinkup\"} == 0))) or vector(0)",
+          "legendFormat": "Sensor data",
+          "refId": "A",
+          "instant": true,
+          "range": false,
+          "interval": "1m"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "title": "Glucose history · mg/dL",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "e68e5107-0b44-4438-870c-019649e85d2b"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 4,
+        "w": 24,
+        "h": 10
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "suffix: mg/dL",
+          "noValue": "No data",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "spanNulls": false,
+            "lineWidth": 2,
+            "fillOpacity": 10,
+            "showPoints": "never"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "tooltip": {
+          "mode": "multi"
+        },
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        }
+      },
+      "targets": [
+        {
+          "expr": "max(librelinkup_glucose_mg_dl{job=\"librelinkup\"} and topk(1, (librelinkup_glucose_timestamp_seconds{job=\"librelinkup\"} > time() - 300) and (librelinkup_glucose_stale{job=\"librelinkup\"} == 0)))",
+          "legendFormat": "Glucose",
+          "refId": "A",
+          "instant": false,
+          "range": true,
+          "interval": "1m"
+        },
+        {
+          "expr": "max(librelinkup_glucose_target_low_mg_dl{job=\"librelinkup\"} and topk(1, (librelinkup_glucose_timestamp_seconds{job=\"librelinkup\"} > time() - 300) and (librelinkup_glucose_stale{job=\"librelinkup\"} == 0)))",
+          "legendFormat": "Lower target",
+          "refId": "B",
+          "instant": false,
+          "range": true,
+          "interval": "1m"
+        },
+        {
+          "expr": "max(librelinkup_glucose_target_high_mg_dl{job=\"librelinkup\"} and topk(1, (librelinkup_glucose_timestamp_seconds{job=\"librelinkup\"} > time() - 300) and (librelinkup_glucose_stale{job=\"librelinkup\"} == 0)))",
+          "legendFormat": "Upper target",
+          "refId": "C",
+          "instant": false,
+          "range": true,
+          "interval": "1m"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "title": "Average · mg/dL",
+      "type": "stat",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "e68e5107-0b44-4438-870c-019649e85d2b"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 14,
+        "w": 4,
+        "h": 4
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "noValue": "No data",
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "blue"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "graphMode": "none",
+        "colorMode": "value",
+        "textMode": "value",
+        "reduceOptions": {
+          "calcs": [
+            "last"
+          ],
+          "fields": "",
+          "values": false
+        }
+      },
+      "targets": [
+        {
+          "expr": "avg_over_time((max(librelinkup_glucose_mg_dl{job=\"librelinkup\"} and topk(1, (librelinkup_glucose_timestamp_seconds{job=\"librelinkup\"} > time() - 300) and (librelinkup_glucose_stale{job=\"librelinkup\"} == 0))))[$__range:1m])",
+          "legendFormat": "Average · mg/dL",
+          "refId": "A",
+          "instant": true,
+          "range": false,
+          "interval": "1m"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "title": "Minimum · mg/dL",
+      "type": "stat",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "e68e5107-0b44-4438-870c-019649e85d2b"
+      },
+      "gridPos": {
+        "x": 4,
+        "y": 14,
+        "w": 4,
+        "h": 4
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "noValue": "No data",
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "blue"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "graphMode": "none",
+        "colorMode": "value",
+        "textMode": "value",
+        "reduceOptions": {
+          "calcs": [
+            "last"
+          ],
+          "fields": "",
+          "values": false
+        }
+      },
+      "targets": [
+        {
+          "expr": "min_over_time((max(librelinkup_glucose_mg_dl{job=\"librelinkup\"} and topk(1, (librelinkup_glucose_timestamp_seconds{job=\"librelinkup\"} > time() - 300) and (librelinkup_glucose_stale{job=\"librelinkup\"} == 0))))[$__range:1m])",
+          "legendFormat": "Minimum · mg/dL",
+          "refId": "A",
+          "instant": true,
+          "range": false,
+          "interval": "1m"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "title": "Maximum · mg/dL",
+      "type": "stat",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "e68e5107-0b44-4438-870c-019649e85d2b"
+      },
+      "gridPos": {
+        "x": 8,
+        "y": 14,
+        "w": 4,
+        "h": 4
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "noValue": "No data",
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "blue"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "graphMode": "none",
+        "colorMode": "value",
+        "textMode": "value",
+        "reduceOptions": {
+          "calcs": [
+            "last"
+          ],
+          "fields": "",
+          "values": false
+        }
+      },
+      "targets": [
+        {
+          "expr": "max_over_time((max(librelinkup_glucose_mg_dl{job=\"librelinkup\"} and topk(1, (librelinkup_glucose_timestamp_seconds{job=\"librelinkup\"} > time() - 300) and (librelinkup_glucose_stale{job=\"librelinkup\"} == 0))))[$__range:1m])",
+          "legendFormat": "Maximum · mg/dL",
+          "refId": "A",
+          "instant": true,
+          "range": false,
+          "interval": "1m"
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "title": "Estimated time in target",
+      "type": "stat",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "e68e5107-0b44-4438-870c-019649e85d2b"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 14,
+        "w": 6,
+        "h": 4
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percentunit",
+          "noValue": "No data",
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "green"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "graphMode": "none",
+        "colorMode": "value",
+        "textMode": "value",
+        "reduceOptions": {
+          "calcs": [
+            "last"
+          ],
+          "fields": "",
+          "values": false
+        }
+      },
+      "targets": [
+        {
+          "expr": "avg_over_time(((max(librelinkup_glucose_mg_dl{job=\"librelinkup\"} and topk(1, (librelinkup_glucose_timestamp_seconds{job=\"librelinkup\"} > time() - 300) and (librelinkup_glucose_stale{job=\"librelinkup\"} == 0))) >= bool max(librelinkup_glucose_target_low_mg_dl{job=\"librelinkup\"} and topk(1, (librelinkup_glucose_timestamp_seconds{job=\"librelinkup\"} > time() - 300) and (librelinkup_glucose_stale{job=\"librelinkup\"} == 0)))) * (max(librelinkup_glucose_mg_dl{job=\"librelinkup\"} and topk(1, (librelinkup_glucose_timestamp_seconds{job=\"librelinkup\"} > time() - 300) and (librelinkup_glucose_stale{job=\"librelinkup\"} == 0))) <= bool max(librelinkup_glucose_target_high_mg_dl{job=\"librelinkup\"} and topk(1, (librelinkup_glucose_timestamp_seconds{job=\"librelinkup\"} > time() - 300) and (librelinkup_glucose_stale{job=\"librelinkup\"} == 0)))))[$__range:1m])",
+          "legendFormat": "Estimated time in target",
+          "refId": "A",
+          "instant": true,
+          "range": false,
+          "interval": "1m"
+        }
+      ],
+      "description": "Fraction of available minute samples within LibreLinkUp targets. Requires both target values."
+    },
+    {
+      "id": 11,
+      "title": "Reading coverage",
+      "type": "stat",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "e68e5107-0b44-4438-870c-019649e85d2b"
+      },
+      "gridPos": {
+        "x": 18,
+        "y": 14,
+        "w": 6,
+        "h": 4
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percentunit",
+          "noValue": "No data",
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "purple"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "graphMode": "none",
+        "colorMode": "value",
+        "textMode": "value",
+        "reduceOptions": {
+          "calcs": [
+            "last"
+          ],
+          "fields": "",
+          "values": false
+        }
+      },
+      "targets": [
+        {
+          "expr": "avg_over_time((count(topk(1, (librelinkup_glucose_timestamp_seconds{job=\"librelinkup\"} > time() - 300) and (librelinkup_glucose_stale{job=\"librelinkup\"} == 0))) or vector(0))[$__range:1m])",
+          "legendFormat": "Reading coverage",
+          "refId": "A",
+          "instant": true,
+          "range": false,
+          "interval": "1m"
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "title": "Exporter and upstream availability",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "e68e5107-0b44-4438-870c-019649e85d2b"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 18,
+        "w": 12,
+        "h": 7
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percentunit",
+          "noValue": "No data",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "spanNulls": false,
+            "lineWidth": 2,
+            "fillOpacity": 10,
+            "showPoints": "never"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "tooltip": {
+          "mode": "multi"
+        },
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        }
+      },
+      "targets": [
+        {
+          "expr": "up{job=\"librelinkup\"}",
+          "legendFormat": "Scrape · {{instance}}",
+          "refId": "A",
+          "instant": false,
+          "range": true,
+          "interval": "1m"
+        },
+        {
+          "expr": "librelinkup_up{job=\"librelinkup\"}",
+          "legendFormat": "LibreLinkUp · {{instance}}",
+          "refId": "B",
+          "instant": false,
+          "range": true,
+          "interval": "1m"
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "title": "Mean request duration · 5m",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "e68e5107-0b44-4438-870c-019649e85d2b"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 18,
+        "w": 12,
+        "h": 7
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s",
+          "noValue": "No data",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "spanNulls": false,
+            "lineWidth": 2,
+            "fillOpacity": 10,
+            "showPoints": "never"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "tooltip": {
+          "mode": "multi"
+        },
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        }
+      },
+      "targets": [
+        {
+          "expr": "rate(librelinkup_api_request_duration_seconds_sum{job=\"librelinkup\"}[5m]) / rate(librelinkup_api_request_duration_seconds_count{job=\"librelinkup\"}[5m])",
+          "legendFormat": "{{instance}} · {{operation}}",
+          "refId": "A",
+          "instant": false,
+          "range": true,
+          "interval": "1m"
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "title": "API errors · 5m",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "e68e5107-0b44-4438-870c-019649e85d2b"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 25,
+        "w": 24,
+        "h": 6
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "reqps",
+          "noValue": "No data",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "spanNulls": false,
+            "lineWidth": 2,
+            "fillOpacity": 10,
+            "showPoints": "never"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "tooltip": {
+          "mode": "multi"
+        },
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        }
+      },
+      "targets": [
+        {
+          "expr": "rate(librelinkup_api_errors_total{job=\"librelinkup\"}[5m])",
+          "legendFormat": "{{instance}} · {{operation}} · {{reason}}",
+          "refId": "A",
+          "instant": false,
+          "range": true,
+          "interval": "1m"
+        }
+      ]
+    }
+  ],
+  "schemaVersion": 39,
+  "style": "dark",
+  "tags": [
+    "glucose",
+    "librelinkup"
+  ],
+  "templating": {
+    "list": []
+  },
+  "time": {
+    "from": "now-24h",
+    "to": "now"
+  },
+  "timepicker": {},
+  "title": "FreeStyle Libre via LibreLinkUp",
+  "uid": "librelinkup",
+  "version": 1,
+  "refresh": "1m",
+  "description": "Newest available reading across both exporters. Statistics use one-minute samples over the selected period. Gaps are excluded, not counted as zero. Not for treatment decisions."
+}
