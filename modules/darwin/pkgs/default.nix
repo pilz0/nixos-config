@@ -91,7 +91,7 @@ in
         direnv
         #istat-menus
         github-copilot-cli
-        daisydisk
+        #daisydisk
         spotify
         antigravity-cli
         claude-code

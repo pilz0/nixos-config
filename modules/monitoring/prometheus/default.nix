@@ -52,6 +52,7 @@
                 "anodyne-secondary.dus1.as214958.net:${toString node.port}"
                 "anodyne-primary.ams1.as214958.net:${toString systemd.port}"
                 "anodyne-secondary.dus1.as214958.net:${toString systemd.port}"
+                "45.150.123.26:${toString node.port}"
               ];
             }
           ];
